@@ -17,7 +17,7 @@ y no me gustó que las funciones básicas estuvieran detrás de un pago.
 - Respaldo completo y restauración en `.csv`, con recordatorio automático configurable.
 - Interfaz amigable pensada para tablet, con un tema y animaciones características de cada mes.
 
-![Gráficas](capturas/captura-Cap3.jpg)
+![Gráficas](capturas/Cap3.jpg)
 
 ## Tecnologías
 
