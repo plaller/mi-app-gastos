@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mis Gastos</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/months.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app" id="app-root">
+
+    <!-- ==================== VISTA: CALENDARIO (PRINCIPAL) ==================== -->
+    <section id="view-calendar" class="view active">
+      <header class="topbar">
+        <div class="topbar-group left">
+          <button class="icon-btn" id="btn-open-categories" title="Categorías">☰</button>
+          <button class="icon-btn" id="btn-open-budgets" title="Presupuestos">◎</button>
+        </div>
+
+        <button class="balance-selector" id="btn-balance-mode">
+          <span id="header-month-label">Diciembre Saldo ▾</span>
+          <strong id="header-balance-amount">$0.00</strong>
+        </button>
+
+        <div class="topbar-group right">
+          <button class="icon-btn" id="btn-open-analytics" title="Análisis">∿</button>
+          <button class="icon-btn" id="btn-open-settings" title="Opciones">⋮</button>
+        </div>
+      </header>
+
+      <!-- Selector horizontal de meses -->
+      <div class="month-strip" id="month-strip"></div>
+
+      <!-- Tarjetas de Ingresos y Gastos del mes visible -->
+      <div class="summary-row">
+        <div class="summary-card income">
+          <span class="badge-icon">↗</span>
+          <div>
+            <small>Ingresos</small>
+            <strong id="month-income">$0.00</strong>
+          </div>
+        </div>
+        <div class="summary-card expense">
+          <span class="badge-icon">↘</span>
+          <div>
+            <small>Gastos</small>
+            <strong id="month-expense">$0.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenedor continuo de todos los meses y desglose semanal -->
+      <main class="timeline-scroll" id="timeline-container"></main>
+    </section>
+
+    <!-- ==================== VISTA: METAS ==================== -->
+    <section id="view-goals" class="view">
+      <header class="simple-header">
+        <h1>Metas</h1>
+        <button class="pill-btn" id="btn-add-goal">+ Nueva meta</button>
+      </header>
+
+      <div class="segmented-tabs" id="goals-tabs">
+        <button class="seg-tab active" data-tab="ahorro">AHORRO (0)</button>
+        <button class="seg-tab" data-tab="prestado">PRESTADO (0)</button>
+        <button class="seg-tab" data-tab="subsidiaria">OTRAS (0)</button>
+      </div>
+
+      <div class="list-container" id="goals-list">
+        <div class="empty-state">
+          <p>Sin objetivos establecidos</p>
+          <button class="link-btn" id="btn-empty-goal">Toca para crear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA: SALDO (CUENTAS) ==================== -->
+    <section id="view-accounts" class="view">
+      <header class="simple-header">
+        <h1>Saldo</h1>
+        <button class="pill-btn" id="btn-add-account">+ Agregar cuenta</button>
+      </header>
+
+      <div class="list-container" id="accounts-list">
+        <div class="empty-state">
+          <p>No hay cuentas guardadas</p>
+          <button class="link-btn" id="btn-empty-account">Toca para crear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA: ANÁLISIS ==================== -->
+    <section id="view-analytics" class="view">
+      <header class="simple-header">
+        <button class="icon-btn" id="btn-close-analytics" title="Volver">←</button>
+        <h1>Análisis</h1>
+        <span style="width:38px;"></span>
+      </header>
+
+      <div class="analytics-scroll">
+        <div class="summary-row">
+          <div class="summary-card">
+            <div>
+              <small>Saldo total</small>
+              <strong id="analytics-total-balance">$0.00</strong>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div>
+              <small>Saldo del período</small>
+              <strong id="analytics-period-balance">$0.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-strip" id="analytics-range">
+          <button class="range-btn active" data-range="1M">1M</button>
+          <button class="range-btn" data-range="3M">3M</button>
+          <button class="range-btn" data-range="6M">6M</button>
+          <button class="range-btn" data-range="1Y">1Y</button>
+        </div>
+
+        <div class="chart-card">
+          <h3>Evolución mensual</h3>
+          <div class="chart-canvas-wrap chart-tall">
+            <canvas id="chart-evolution"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Gastos por categoría</h3>
+          <div class="chart-canvas-wrap chart-donut">
+            <canvas id="chart-categories"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOTÓN FLOTANTE (+) ==================== -->
+    <button class="fab" id="btn-fab" title="Nuevo movimiento">+</button>
+
+    <!-- ==================== BARRA INFERIOR ==================== -->
+    <nav class="bottom-nav">
+      <button class="nav-btn" data-view="view-goals">
+        <span class="nav-icon">◎</span>
+        <span>Metas</span>
+      </button>
+      <button class="nav-btn active" data-view="view-calendar">
+        <span class="nav-icon">▦</span>
+        <span>Calendario</span>
+      </button>
+      <button class="nav-btn" data-view="view-accounts">
+        <span class="nav-icon">▭</span>
+        <span>Saldo</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Contenedor dinámico para modales y notificaciones -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

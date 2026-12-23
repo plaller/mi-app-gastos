@@ -1,0 +1,143 @@
+.month-banner {
+  position: relative;
+  height: 172px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.month-banner-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.month-banner-label {
+  position: relative;
+  z-index: 3;
+  background: rgba(18, 18, 30, 0.72);
+  color: #f8f7fc;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.2px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* ====== ANIMACIONES SUAVES PARA LOS PAISAJES SVG ====== */
+.b-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: starTwinkle 3.2s ease-in-out infinite alternate;
+}
+
+.b-star.s2 { animation-duration: 4.1s; animation-delay: 0.7s; }
+.b-star.s3 { animation-duration: 2.7s; animation-delay: 1.4s; }
+.b-star.s4 { animation-duration: 3.8s; animation-delay: 0.3s; }
+
+@keyframes starTwinkle {
+  0%   { opacity: 0.3; transform: scale(0.75); }
+  100% { opacity: 1;   transform: scale(1.18); }
+}
+
+.b-cloud {
+  animation: cloudDrift 22s ease-in-out infinite alternate;
+}
+
+.b-cloud.c2 {
+  animation-duration: 28s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes cloudDrift {
+  from { transform: translateX(-14px); }
+  to   { transform: translateX(18px); }
+}
+
+.b-fall {
+  animation: gentleFall 8s linear infinite;
+}
+
+.b-fall.f2 { animation-duration: 10.5s; animation-delay: -3s; }
+.b-fall.f3 { animation-duration: 9s; animation-delay: -6s; }
+.b-fall.f4 { animation-duration: 12s; animation-delay: -1.5s; }
+
+@keyframes gentleFall {
+  0%   { transform: translate(0, -14px); opacity: 0; }
+  15%  { opacity: 0.8; }
+  85%  { opacity: 0.65; }
+  100% { transform: translate(16px, 195px); opacity: 0; }
+}
+
+.b-rain {
+  animation: softRain 2.2s linear infinite;
+}
+
+.b-rain.r2 { animation-duration: 2.6s; animation-delay: -1s; }
+.b-rain.r3 { animation-duration: 2.0s; animation-delay: -0.5s; }
+
+@keyframes softRain {
+  0%   { transform: translate(8px, -25px); opacity: 0; }
+  20%  { opacity: 0.45; }
+  85%  { opacity: 0.4; }
+  100% { transform: translate(-24px, 200px); opacity: 0; }
+}
+
+.b-rise {
+  animation: floatUp 7s ease-in-out infinite;
+}
+
+.b-rise.u2 { animation-duration: 9s; animation-delay: -2.5s; }
+.b-rise.u3 { animation-duration: 8s; animation-delay: -5s; }
+
+@keyframes floatUp {
+  0%   { transform: translate(0, 12px); opacity: 0; }
+  25%  { opacity: 0.85; }
+  75%  { opacity: 0.7; }
+  100% { transform: translate(-10px, -42px); opacity: 0; }
+}
+
+.b-leaf {
+  animation: leafDrift 9.5s ease-in-out infinite;
+}
+
+.b-leaf.l2 { animation-duration: 11s; animation-delay: -4s; }
+
+@keyframes leafDrift {
+  0%   { transform: translate(0, -16px) rotate(0deg); opacity: 0; }
+  18%  { opacity: 0.8; }
+  50%  { transform: translate(22px, 85px) rotate(90deg); }
+  100% { transform: translate(-10px, 195px) rotate(185deg); opacity: 0; }
+}
+
+.b-shoot {
+  animation: shootingStar 7s ease-in infinite;
+}
+
+@keyframes shootingStar {
+  0%, 72% { opacity: 0; transform: translate(0, 0); }
+  76%     { opacity: 0.9; }
+  90%     { opacity: 0; transform: translate(-170px, 65px); }
+  100%    { opacity: 0; }
+}
+
+/* Desactivar animaciones si el usuario las pausa desde Opciones */
+.app.no-anim .b-star,
+.app.no-anim .b-cloud,
+.app.no-anim .b-fall,
+.app.no-anim .b-rain,
+.app.no-anim .b-rise,
+.app.no-anim .b-leaf,
+.app.no-anim .b-shoot {
+  animation: none !important;
+}
