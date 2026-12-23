@@ -4,7 +4,7 @@ Aplicación personal para registrar ingresos y gastos sin pagar una
 suscripción. La hice porque descargué una app de gastos para mi tablet
 y no me gustó que las funciones básicas estuvieran detrás de un pago.
 
-![Resumen del mes](capturas/captura-inicio.png)
+![Resumen del mes](capturas/Cap1.jpg)
 
 ## Qué hace
 
@@ -17,7 +17,7 @@ y no me gustó que las funciones básicas estuvieran detrás de un pago.
 - Respaldo completo y restauración en `.csv`, con recordatorio automático configurable.
 - Interfaz amigable pensada para tablet, con un tema y animaciones características de cada mes.
 
-![Gráficas](capturas/captura-graficas.png)
+![Gráficas](capturas/captura-Cap3.jpg)
 
 ## Tecnologías
 
